@@ -23,7 +23,7 @@ class InternetArchiveRecord(Record):
             "language": self.source_metadata.get("language"),
             "type": self.source_metadata.get("mediatype"),
             "rights": self.ensure_list(self.source_metadata.get("rights")),
-            "publisher": self.source_metadata.get("publisher"),
+            "publisher": self.ensure_list(self.source_metadata.get("publisher")),
             "subject": self.map_subject(),
             "title": self.ensure_list(self.source_metadata.get("title")),
             "contributor": self.ensure_list(self.source_metadata.get("contributor")),
